@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/first.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            background-color: black;
+        }
+ 
+        /* ── Hero ── */
+        .net-back-image {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("IN-en-20260511-TRIFECTA-perspective_ec39852e-0b48-4e8a-b415-dd8376cd83ce_large.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+ 
+        /* ── Nav ── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 170px;
+        }
+ 
+        nav img {
+            width: 150px;
+        }
+ 
+        .btnBox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+ 
+        .btn {
+            background-color: red;
+            padding: 6px 18px;
+            border: none;
+            font-size: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+ 
+        select {
+            background-color: black;
+            padding: 5px;
+            border: 1px solid white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: white;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+ 
+        /* ── Hero Text ── */
+        .textbox {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-family: sans-serif;
+            padding: 100px 20px 60px;
+            text-align: center;
+            color: white;
+        }
+ 
+        .textbox h1 {
+            font-size: 60px;
+            padding: 10px;
+            line-height: 1.15;
+        }
+ 
+        .textbox h3 {
+            padding: 10px;
+            font-size: 22px;
+        }
+ 
+        .textbox p {
+            padding: 10px;
+            font-size: 18px;
+        }
+ 
+        /* ── Input row ── */
+        .input-box,
+        .input-box1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+ 
+        .email {
+            padding: 14px 16px;
+            width: 340px;
+            max-width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #888;
+            color: white;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+ 
+        .btn1 {
+            padding: 14px 20px;
+            background-color: red;
+            font-size: 18px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+ 
+        /* ── Section headings ── */
+        .tn {
+            font-family: sans-serif;
+            font-size: 28px;
+            text-align: center;
+            margin-top: 36px;
+            color: white;
+            padding: 0 20px;
+        }
+ 
+        /* ── Trending posters ── */
+        section.trending {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px 16px;
+        }
+ 
+        .tr-in {
+            width: 130px;
+            border-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid white;
+            margin-top: 10px;
+            transition: width 0.3s, height 0.3s;
+            display: block;
+        }
+ 
+        .tr-in:hover {
+            width: 220px;
+            height: 280px;
+        }
+ 
+        /* ── More Reasons ── */
+        section.morebox {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 16px;
+        }
+ 
+        .moreboxs {
+            width: 280px;
+            min-height: 180px;
+            border-radius: 5px;
+            padding: 16px;
+            background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+            flex: 1 1 250px;
+            max-width: 340px;
+        }
+ 
+        .moreboxs h2 {
+            color: white;
+            font-family: sans-serif;
+            padding: 8px 0;
+            font-size: 20px;
+        }
+ 
+        .moreboxs p {
+            color: gray;
+            font-family: sans-serif;
+            padding: 4px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+ 
+        /* ── FAQ ── */
+        .asked-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding: 10px 16px 60px;
+        }
+ 
+        .asked-questions {
+            background-color: #333;
+            width: 100%;
+            max-width: 900px;
+            min-height: 70px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 3px;
+        }
+ 
+        .asked-questions h2 {
+            color: white;
+            font-family: sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            flex: 1;
+            padding-right: 12px;
+        }
+ 
+        .asked-questions button {
+            background-color: transparent;
+            font-size: 32px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+ 
+        .asked-questions:hover {
+            background-color: rgb(86, 84, 84);
+        }
+ 
+        .ans-box {
+            width: 100%;
+            max-width: 900px;
+            display: none;
+            background-color: #3d3d3d;
+            border-top: 2px solid #555;
+        }
+ 
+        .ans-box p {
+            color: white;
+            font-family: sans-serif;
+            padding: 16px 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+ 
+        /* ── Bottom CTA ── */
+        .t1 {
+            color: white;
+            text-align: center;
+            margin-top: 10px;
+            padding: 0 20px;
+            font-family: sans-serif;
+            font-size: 16px;
+        }
+ 
+        /* ── Footer ── */
+        footer {
+            width: 100%;
+            padding: 30px 20px;
+        }
+ 
+        .phone-number {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+ 
+        .phone-number p {
+            color: gray;
+            font-family: sans-serif;
+        }
+ 
+        .footer-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+ 
+        .footer-box h2 {
+            font-family: sans-serif;
+            font-size: 16px;
+            color: white;
+            font-weight: 400;
+            text-align: center;
+        }
+ 
+        .footer-box1 {
+            display: flex;
+            justify-content: center;
+        }
+ 
+        .logoinsta {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+ 
+        /* ══════════════════════════════════
+           TABLET  (max 1024px)
+        ══════════════════════════════════ */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 16px 40px;
+            }
+ 
+            nav img {
+                width: 130px;
+            }
+ 
+            .textbox h1 {
+                font-size: 48px;
+            }
+ 
+            .moreboxs {
+                flex: 1 1 220px;
+            }
+        }
+ 
+        /* ══════════════════════════════════
+           MOBILE  (max 600px)
+        ══════════════════════════════════ */
+        @media (max-width: 600px) {
+            /* Nav */
+            nav {
+                padding: 14px 16px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+ 
+            nav img {
+                width: 100px;
+            }
+ 
+            select {
+                width: 90px;
+                font-size: 12px;
+            }
+ 
+            .btn {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+ 
+            /* Hero */
+            .textbox {
+                padding: 60px 16px 40px;
+            }
+ 
+            .textbox h1 {
+                font-size: 28px;
+                line-height: 1.2;
+            }
+ 
+            .textbox h3 {
+                font-size: 16px;
+            }
+ 
+            .textbox p {
+                font-size: 14px;
+            }
+ 
+            .email {
+                width: 100%;
+                font-size: 15px;
+                padding: 12px 12px;
+            }
+ 
+            .btn1 {
+                width: 100%;
+                font-size: 16px;
+                padding: 12px;
+                text-align: center;
+            }
+ 
+            .input-box,
+            .input-box1 {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0 16px;
+            }
+ 
+            /* Trending */
+            .tn {
+                font-size: 22px;
+                margin-top: 28px;
+            }
+ 
+            section.trending {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 12px 16px;
+                scroll-snap-type: x mandatory;
+                gap: 10px;
+            }
+ 
+            section.trending .inner-box {
+                flex-shrink: 0;
+                scroll-snap-align: start;
+            }
+ 
+            .tr-in {
+                width: 110px;
+                height: 170px;
+                margin-top: 0;
+            }
+ 
+            .tr-in:hover {
+                width: 110px;
+                height: 170px;
+            }
+ 
+            /* More reasons */
+            section.morebox {
+                flex-direction: column;
+                align-items: center;
+                padding: 12px 16px;
+            }
+ 
+            .moreboxs {
+                width: 100%;
+                max-width: 100%;
+                flex: none;
+            }
+ 
+            /* FAQ */
+            .asked-questions h2 {
+                font-size: 15px;
+            }
+ 
+            .asked-questions {
+                min-height: 60px;
+            }
+ 
+            /* Bottom CTA */
+            .t1 {
+                font-size: 14px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <!-- ── Hero ── -->
+    <div class="net-back-image">
+        <nav>
+            <img src="./Netflix clone_files/Netflix-Logo-Print_CMYK2.webp" alt="Netflix">
+            <div class="btnBox">
+                <select name="" id="">
+                    <option value="">English</option>
+                    <option value="">Hindi</option>
+                </select>
+                <button class="btn">Sign In</button>
+            </div>
+        </nav>
+ 
+        <div class="textbox">
+            <h1>Unlimited movies,<br>shows, and more</h1>
+            <h3>Starts at ₹149. Cancel at any time.</h3>
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+            <div class="input-box">
+                <input class="email" type="email" placeholder="Email address">
+                <button class="btn1">Get Started</button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- ── Trending ── -->
+    <h1 class="tn">Trending Now</h1>
+ 
+    <section class="trending">
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/Dhurandhar_poster.jpg" alt="Dhurandhar"></div>
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/high.jpeg" alt="High"></div>
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/adventure-movie-poster-template-design-7b13ea2ab6f64c1ec9e1bb473f345547_screen.jpg" alt="Adventure"></div>
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/black-panther-web.jpg" alt="Black Panther"></div>
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/titanic_1997_original_film_art.webp" alt="Titanic"></div>
+        <div class="inner-box"><img class="tr-in" src="./Netflix clone_files/MV5BMTIyODI5YzgtMjg1OC00OTMzLWE1ODgtNDQzMjViMDZhOTQ1XkEyXkFqcGc@._V1_QL75_UX190_CR0,0,190,281_.jpg" alt="Movie"></div>
+    </section>
+ 
+    <!-- ── More Reasons ── -->
+    <h1 class="tn">More reasons to join</h1>
+ 
+    <section class="morebox">
+        <div class="moreboxs">
+            <h2>Enjoy on your TV</h2>
+            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="moreboxs">
+            <h2>Download your shows to watch offline</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+        <div class="moreboxs">
+            <h2>Watch everywhere</h2>
+            <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+        </div>
+        <div class="moreboxs">
+            <h2>Create profiles for kids</h2>
+            <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+        </div>
+    </section>
+ 
+    <!-- ── FAQ ── -->
+    <h1 class="tn">Frequently Asked Questions</h1>
+ 
+    <div class="asked-box">
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>What is Netflix?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>Netflix is a subscription-based streaming service that allows members to watch TV shows, movies, documentaries, and stand-up comedy specials on internet-connected devices.</p>
+        </div>
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>How much does Netflix cost?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>Netflix plans in India range from ₹149 to ₹649 per month, depending on the streaming resolution, screen limits, and supported devices.</p>
+        </div>
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>Where can I watch?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app.</p>
+        </div>
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>How do I cancel?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees — start or stop your account anytime.</p>
+        </div>
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>What can I watch on Netflix?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.</p>
+        </div>
+ 
+        <div class="asked-questions" onclick="toggleFAQ(this)">
+            <h2>Is Netflix good for kids?</h2>
+            <button>+</button>
+        </div>
+        <div class="ans-box" style="display: none;">
+            <p>The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space.</p>
+        </div>
+ 
+    </div>
+ 
+    <!-- ── Bottom CTA ── -->
+    <p class="t1">Ready to watch? Enter your email to create or restart your membership</p>
+ 
+    <div class="input-box1" style="margin-top: 12px; margin-bottom: 40px;">
+        <input class="email" type="email" placeholder="Email address">
+        <button class="btn1">Get Started</button>
+    </div>
+ 
+    <!-- ── Footer ── -->
+    <footer>
+        <div class="phone-number">
+            <p>Questions? Call 9831122623</p>
+        </div>
+        <div class="footer-box">
+            <h2>Created By: Shankha Subhro Chakraborty</h2>
+        </div>
+        <div class="footer-box1">
+            <a href="https://www.instagram.com/heyy._____.shankha?igsh=MTViazhhdjdqb3lubA==" target="_blank">
+                <img class="logoinsta" src="./Netflix clone_files/Instagram_icon.png.webp" alt="Instagram">
+            </a>
+        </div>
+    </footer>
+ 
+    <script>
+        function toggleFAQ(questionEl) {
+            const ansBox = questionEl.nextElementSibling;
+            const btn = questionEl.querySelector('button');
+            const isOpen = ansBox.style.display === 'block';
+ 
+            // Close all open answers
+            document.querySelectorAll('.ans-box').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.asked-questions button').forEach(b => b.textContent = '+');
+ 
+            // Toggle clicked one
+            if (!isOpen) {
+                ansBox.style.display = 'block';
+                btn.textContent = '×';
+            }
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+ 
+</body></html>
